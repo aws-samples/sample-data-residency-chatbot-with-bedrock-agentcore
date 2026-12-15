@@ -4,7 +4,7 @@ A natural-language chatbot that answers questions from a database while the serv
 
 The example use case is a national rooftop-solar subsidy program in India, demonstrated here with fully synthetic sample data. India has two AWS Regions, Mumbai and Hyderabad; this sample keeps processing in one Region because a single-Region data path is the simplest to audit and some workloads require it. The residency controls and the governed text-to-SQL design aren't specific to India, and you can adapt them for other sectors and geographies (see [Adapting to your Region](#adapting-to-your-region-and-use-case)).
 
-Two things set it apart from a plain text-to-SQL chatbot: processing is kept in one Region at the model, network, tool, and service layers, and the model never writes SQL. It chooses one of four read-only tools and fills in a structured request, and the tool code builds a parameterized query from an allowlist.
+Two things set it apart from a plain text-to-SQL chatbot: processing is kept in one Region at the model, network, tool, and service layers, and the model doesn't writes SQL. It chooses one of four read-only tools and fills in a structured request, and the tool code builds a parameterized query from an allowlist.
 
 The companion blog post walks through the design in detail: five data-residency controls, the governed text-to-SQL security design, a comparison with Amazon Bedrock Knowledge Bases, and compliance considerations.
 
@@ -17,7 +17,7 @@ The companion blog post walks through the design in detail: five data-residency 
 
 The solution uses an agent built with the open source [Strands Agents SDK](https://strandsagents.com/), running in AWS Lambda. The agent uses two Amazon Bedrock AgentCore services: AgentCore Gateway, which exposes the database query tools, and AgentCore Memory, which stores conversation history for follow-up questions. Each step that processes the prompt, model output, or query results runs in `ap-south-1`.
 
-1. The user opens the web UI. AWS Amplify Hosting serves the static page files. These files don't contain program data.
+1. The user opens the web UI. AWS Amplify Hosting serves the static page files through Amazon CloudFront, and an AWS WAF web ACL inspects each request. These files don't contain program data.
 2. The browser sends the question to an Amazon API Gateway REST API with a regional endpoint in `ap-south-1`. The sample API has no authorizer so that you can try it quickly. Don't use it as is in production (see [Before you use this in production](#before-you-use-this-in-production)).
 3. API Gateway invokes the Agent Lambda function. When the function starts, a residency guard checks the configured model ID (`src/agent/residency.py`).
 4. The agent loads earlier turns of the conversation from AgentCore Memory.
