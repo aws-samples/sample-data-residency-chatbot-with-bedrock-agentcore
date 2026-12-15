@@ -10,7 +10,7 @@ The companion blog post walks through the design in detail: five data-residency 
 
 ## Architecture
 
-<img width="1505" height="837" alt="image" src="https://github.com/user-attachments/assets/069aa98d-5d51-4eb4-919a-d53fd62b3374" />
+<img width="3092" height="1755" alt="image" src="https://github.com/user-attachments/assets/c53fea0d-0083-4a12-b825-41479965df28" />
 
 
 *Figure 1: Target architecture. The numbered arrows match the steps below.*
