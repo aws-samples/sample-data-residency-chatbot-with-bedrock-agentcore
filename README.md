@@ -2,7 +2,7 @@
 
 A natural-language chatbot that answers questions from a database while the services that process prompts, model output, and query results run in one AWS Region (`ap-south-1`, Mumbai). Users ask plain-English questions and get answers computed from structured data in Amazon Aurora PostgreSQL-Compatible Edition, without anyone writing SQL.
 
-The pattern was built for a national rooftop-solar subsidy program in India and is demonstrated here with fully synthetic sample data. India has two AWS Regions, Mumbai and Hyderabad; this sample keeps processing in one Region because a single-Region data path is the simplest to audit and some workloads require it. The residency controls and the governed text-to-SQL design aren't specific to India, and you can adapt them for other sectors and geographies (see [Adapting to your Region](#adapting-to-your-region-and-use-case)).
+The example use case is a national rooftop-solar subsidy program in India, demonstrated here with fully synthetic sample data. India has two AWS Regions, Mumbai and Hyderabad; this sample keeps processing in one Region because a single-Region data path is the simplest to audit and some workloads require it. The residency controls and the governed text-to-SQL design aren't specific to India, and you can adapt them for other sectors and geographies (see [Adapting to your Region](#adapting-to-your-region-and-use-case)).
 
 Two things set it apart from a plain text-to-SQL chatbot: processing is kept in one Region at the model, network, tool, and service layers, and the model never writes SQL. It chooses one of four read-only tools and fills in a structured request, and the tool code builds a parameterized query from an allowlist.
 
