@@ -8,7 +8,7 @@ Two things set it apart from a plain text-to-SQL chatbot: processing is kept in 
 
 The companion blog post walks through the design in detail: five data-residency controls, the governed text-to-SQL security design, a comparison with Amazon Bedrock Knowledge Bases, and compliance considerations.
 
-## Architecture
+## Target Architecture
 
 <img width="3092" height="1755" alt="image" src="https://github.com/user-attachments/assets/c53fea0d-0083-4a12-b825-41479965df28" />
 
